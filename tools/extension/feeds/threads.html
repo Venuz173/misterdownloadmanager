@@ -72,6 +72,27 @@
       </div>
     </div>
 
+    <!-- 3b. A post with its own video that quotes a text post, both in one wrapper: the outer post
+         names the video, not the quote beside it. -->
+    <div data-virtualized="false">
+      <div data-pressable-container="true">
+        <div>
+          <a href="/@sample.user.e">sample.user.e</a>
+          <a href="/@sample.user.e/post/DSampleCode6"><time datetime="2026-12-26T11:00:00.000Z">2h</time></a>
+          <div>
+            <div><video data-expect="{origin}/@sample.user.e/post/DSampleCode6"></video></div>
+            <div data-pressable-container="true">
+              <div>
+                <a href="/@sample.quoted">sample.quoted</a>
+                <a href="/@sample.quoted/post/DSampleQuote6"><time datetime="2026-12-25T11:00:00.000Z">2d</time></a>
+                <p>A quoted post without a video.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- 5. Sponsored / unnamed post: no post link, so nothing is sent (never the feed). -->
     <div data-virtualized="false">
       <div data-pressable-container="true">

@@ -430,14 +430,15 @@
   };
 
   // The links in a container (the container itself when it is one), as addresses, with whether
-  // each holds a <time> (a timestamp link: a post's own permalink) and its href as written.
+  // each holds a <time> (a timestamp link: a post's own permalink), its href as written and the
+  // link itself.
   function linksIn(node, sel = "a[href]") {
     const found = [];
     const own = node.localName === "a" ? [node] : [];
     for (const a of [...own, ...(node.querySelectorAll ? node.querySelectorAll(sel) : [])]) {
       const raw = a.getAttribute && a.getAttribute("href");
       const u = linkTo(raw);
-      if (u && /^https?:$/.test(u.protocol)) found.push({ u, raw, time: Boolean(a.querySelector && a.querySelector("time")) });
+      if (u && /^https?:$/.test(u.protocol)) found.push({ a, u, raw, time: Boolean(a.querySelector && a.querySelector("time")) });
     }
     return found;
   }
@@ -746,12 +747,15 @@
       keepFile: true,
       find(v) {
         const top = postAround(v, "data-pressable-container");
-        return nearest(v, (node) => this.read(node), top);
+        return nearest(v, (node) => this.read(node, top), top);
       },
-      read(node) {
+      // `top`: the video's own post. A link in another one's container below it is the post it
+      // quotes, whose name isn't this video's.
+      read(node, top) {
         const sure = new Map();
         const maybe = new Map();
-        for (const { u, time } of linksIn(node)) {
+        for (const { a, u, time } of linksIn(node)) {
+          if (top && postAround(a, "data-pressable-container") !== top) continue;
           if (!/(^|\.)threads\.(?:com|net)$/.test(u.hostname)) continue;
           let m;
           if ((m = /^\/@([\w.]+)\/post\/([\w-]{5,})/.exec(u.pathname))) {
